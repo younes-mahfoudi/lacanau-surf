@@ -1,0 +1,11 @@
+<strings>
+    <string id="AppName">Lacanau Surf</string>
+    <string id="UrlTitle">URL des données (Worker)</string>
+    <string id="WindTitle">Unité du vent</string>
+    <string id="Beaufort">Beaufort</string>
+    <string id="Knots">Noeuds</string>
+    <string id="RefreshTitle">Mise à jour</string>
+    <string id="R15">15 min</string>
+    <string id="R30">30 min</string>
+    <string id="R60">60 min</string>
+</strings>

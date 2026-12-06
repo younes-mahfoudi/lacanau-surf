@@ -1,0 +1,18 @@
+<settings>
+    <setting propertyKey="@Properties.DataUrl" title="@Strings.UrlTitle">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.WindUnit" title="@Strings.WindTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Beaufort</listEntry>
+            <listEntry value="1">@Strings.Knots</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.RefreshMin" title="@Strings.RefreshTitle">
+        <settingConfig type="list">
+            <listEntry value="15">@Strings.R15</listEntry>
+            <listEntry value="30">@Strings.R30</listEntry>
+            <listEntry value="60">@Strings.R60</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

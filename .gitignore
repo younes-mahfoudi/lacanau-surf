@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+bin/
+*.prg
+*.der
+*.pem
+*.debug.xml
+.dev.vars
+.env

@@ -1,0 +1,8 @@
+<properties>
+    <!-- Pour un usage hors Store (sideload), modifie ces valeurs par défaut AVANT de compiler. -->
+    <property id="DataUrl" type="string">https://lacanau-surf.orgscra.workers.dev/lacanau.json</property>
+    <!-- 0 = Beaufort, 1 = noeuds -->
+    <property id="WindUnit" type="number">0</property>
+    <!-- Fréquence de mise à jour en minutes (minimum 5) -->
+    <property id="RefreshMin" type="number">30</property>
+</properties>

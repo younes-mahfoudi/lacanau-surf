@@ -1,0 +1,12 @@
+name = "lacanau-surf"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+# Toutes les 15 min entre 5h et 20h59 UTC (= 6h-22h à Lacanau en hiver, 7h-23h en été).
+# Pas de lecture la nuit : le site n'est pas mis à jour.
+[triggers]
+crons = ["*/15 5-20 * * *"]
+
+[[kv_namespaces]]
+binding = "SURF"
+id = "656791724e8c4a118ec7acde0d2f9764"
