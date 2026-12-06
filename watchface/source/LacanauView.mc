@@ -48,6 +48,7 @@ class LacanauView extends WatchUi.WatchFace {
     private var _data = null;
     private var _segs = [] as Array<Array>;
     private var _segsFor = null;
+    private var _segsStale = false;
     private var _segsW = 0;
     private var _offset = 0;
     private var _timer = null;
@@ -154,8 +155,8 @@ class LacanauView extends WatchUi.WatchFace {
 
         drawWave(dc, d, stale);
         drawWind(dc, d, stale);
-        drawSwellNote(dc, d, today);
-        drawReportText(dc, d, today);
+        drawSwellNote(dc, d, stale);
+        drawReportText(dc, d, stale);
 
         // Séparation zone « aujourd'hui » / zone « semaine »
         dc.setColor(C_OLD, Graphics.COLOR_TRANSPARENT);
@@ -192,8 +193,9 @@ class LacanauView extends WatchUi.WatchFace {
         } else if (rh.length() > 3 && rh.substring(rh.length() - 3, rh.length()).equals("h00")) {
             rh = rh.substring(0, rh.length() - 2);
         }
-        var color = stale ? C_OLD : qColor(d["q"]);
-        drawSegments(dc, y(80), [[sz, color, Graphics.FONT_SMALL], ["  " + rh, stale ? C_OLD : C_DIM, Graphics.FONT_XTINY]], 0, null);
+        // Report ancien en gris clair : C_OLD (gris foncé) devient noir sur la palette 8 couleurs de la FR55
+        var color = stale ? C_DIM : qColor(d["q"]);
+        drawSegments(dc, y(80), [[sz, color, Graphics.FONT_SMALL], ["  " + rh, C_DIM, Graphics.FONT_XTINY]], 0, null);
     }
 
     // Flèche + direction/force du vent, puis température de l'eau
@@ -206,30 +208,28 @@ class LacanauView extends WatchUi.WatchFace {
         var wk = d["wk"] != null ? d["wk"] : "";
         var wb = d["wb"] != null ? d["wb"] : "";
         var force = (windUnit() == 1) ? (wk + "kt") : (wb + "B");
-        var col = stale ? C_OLD : windColor(deg);
+        var col = stale ? C_DIM : windColor(deg);
         var segs = [[dir + " " + force, col, Graphics.FONT_XTINY]];
         if (d["sea"] != null) {
-            segs.add(["   " + d["sea"] + "°", stale ? C_OLD : C_SEA, Graphics.FONT_XTINY]);
+            segs.add(["   " + d["sea"] + "°", stale ? C_DIM : C_SEA, Graphics.FONT_XTINY]);
         }
         drawSegments(dc, y(98), segs, 14, deg);
     }
 
     // Houle(s) du surf report + note conditions
-    private function drawSwellNote(dc, d, today) as Void {
-        if (!today) {
-            return;
-        }
+    private function drawSwellNote(dc, d, stale) as Void {
+        var fg = stale ? C_DIM : Graphics.COLOR_WHITE;
         var segs = [] as Array<Array>;
         var s1 = d["s1"];
         if (s1 instanceof Array && s1.size() >= 3) {
-            segs.add([s1[0] + " " + s1[2] + "s", Graphics.COLOR_WHITE, Graphics.FONT_XTINY]);
+            segs.add([s1[0] + " " + s1[2] + "s", fg, Graphics.FONT_XTINY]);
         }
         var s2 = d["s2"];
         if (s2 instanceof Array && s2.size() >= 3) {
-            segs.add([(segs.size() > 0 ? " + " : "") + s2[0] + " " + s2[2] + "s", Graphics.COLOR_WHITE, Graphics.FONT_XTINY]);
+            segs.add([(segs.size() > 0 ? " + " : "") + s2[0] + " " + s2[2] + "s", fg, Graphics.FONT_XTINY]);
         }
         if (d["nt"] != null) {
-            segs.add([(segs.size() > 0 ? "   " : "") + d["nt"], C_SEA, Graphics.FONT_XTINY]);
+            segs.add([(segs.size() > 0 ? "   " : "") + d["nt"], stale ? C_DIM : C_SEA, Graphics.FONT_XTINY]);
         }
         // Si trop large, on retire la houle 2
         if (segs.size() == 3 && totalW(dc, segs) > fitW(y(106), y(120))) {
@@ -312,14 +312,12 @@ class LacanauView extends WatchUi.WatchFace {
     // (résumé, niveau, plan d'eau, commentaire, spot, conseil, évolution).
     // Le défilement n'a lieu que poignet levé (mode haute puissance, ~10 s) : la montre n'autorise
     // pas d'animation en veille. La position est conservée d'un réveil à l'autre.
-    private function drawReportText(dc, d, today) as Void {
+    private function drawReportText(dc, d, stale) as Void {
         _marqueeOn = false;
-        if (!today) {
-            return;
-        }
-        if (_segsFor != d) {
-            _segs = buildSegs(dc, d);
+        if (_segsFor != d || _segsStale != stale) {
+            _segs = buildSegs(dc, d, stale);
             _segsFor = d;
+            _segsStale = stale;
             _segsW = 0;
             for (var k = 0; k < _segs.size(); k++) {
                 _segsW += _segs[k][2];
@@ -387,7 +385,7 @@ class LacanauView extends WatchUi.WatchFace {
     }
 
     // [texte, couleur, largeur px] pour chaque rubrique, séparateur compris
-    private function buildSegs(dc, d) as Array<Array> {
+    private function buildSegs(dc, d, stale) as Array<Array> {
         var items = [
             ["rs", "", Graphics.COLOR_WHITE],
             ["lv", "Pour ", Graphics.COLOR_WHITE],
@@ -404,7 +402,7 @@ class LacanauView extends WatchUi.WatchFace {
                 continue;
             }
             var t = items[k][1] + v + "   -   ";
-            segs.add([t, items[k][2], dc.getTextWidthInPixels(t, Graphics.FONT_XTINY)]);
+            segs.add([t, stale ? C_DIM : items[k][2], dc.getTextWidthInPixels(t, Graphics.FONT_XTINY)]);
         }
         return segs;
     }
