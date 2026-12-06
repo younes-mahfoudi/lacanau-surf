@@ -3,7 +3,7 @@
 Cadran pour Forerunner 55 (208×208), adaptable à d'autres montres. Toutes les données viennent de
 **lacanausurfinfo.com** : le report du prévisionniste local et les prévisions 7 jours LSI/FSI.
 
-![aperçu](apercu-fr55.png)
+![Cadran annoté, zone par zone](docs/cadran-annote.png)
 
 ## Ce qu'affiche le cadran
 
@@ -15,9 +15,9 @@ Trois zones, de haut en bas : **cadran classique**, **aujourd'hui**, **semaine**
 | Cadran | Heure | 24 h ou 12 h selon le réglage de la montre |
 | Aujourd'hui | Vagues | Taille du **dernier report** LSI. Couleur = note : orange médiocre, vert bon, cyan très bon. Gris = report ancien (d'hier ou de plus de 4 h), avec sa date. L'heure du report est à droite |
 | Aujourd'hui | Vent / eau | Flèche dans le sens où souffle le vent, direction + force. **Vert = offshore** (secteur E), orange = onshore (secteur O), blanc = side. Température de l'eau en bleu |
-| Aujourd'hui | Houle / marée | Houle principale (direction + période) et **prochaine marée** du jour avec son coefficient |
-| Aujourd'hui | Prochain créneau | 2 minutes sur 3 : **prochain créneau de prévision** (ex. `17h 1m20-1m50  NE 1B`) **+ sa jauge de confiance**. Après 20h : créneau de 5h du lendemain, préfixé `Dem`. La 3e minute : meilleur spot du jour ou aube / coucher du soleil |
-| Semaine | Histogramme | Taille max (8h-17h) pour les 7 jours. Couleur = note. Jour courant en blanc, échelle à gauche |
+| Aujourd'hui | Houle / note | Houle principale (direction + période), 2e houle si la place le permet, **note des conditions** du report sur 5 |
+| Aujourd'hui | Texte défilant | Les textes du surf report en continu : résumé, niveau conseillé, plan d'eau, commentaire, **meilleur spot**, conseil, évolution. Fluide poignet levé, puis un pas par seconde en veille |
+| Semaine | Histogramme | Taille max (8h-17h) pour les 7 jours. Couleur = note. Barre de gauche = aujourd'hui, échelle à gauche. Lettres des jours dessous, aujourd'hui en blanc |
 | Semaine | **Indice de confiance** | **Jauge de 5 points sous chaque jour** : nombre de points allumés = indice de confiance LSI/FSI (1 à 5, moyenne des créneaux 8h-17h). Blanc = 4-5, jaune = 3, orange = 1-2. Barre creuse en plus quand la confiance est ≤ 2 |
 
 ## Architecture
