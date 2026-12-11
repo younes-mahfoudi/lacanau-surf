@@ -169,6 +169,13 @@ class LacanauView extends WatchUi.WatchFace {
     private function drawHeader(dc, now) as Void {
         var bat = System.getSystemStats().battery.toNumber();
         var s = DAYS[now.day_of_week - 1] + " " + now.day.format("%02d") + "   " + bat + "%";
+        // Données pas reçues depuis plus de 3 h : on remplace les pas par l'âge de la dernière
+        // mise à jour (et le code d'erreur du dernier essai), en orange.
+        var tag = syncTag();
+        if (tag != null) {
+            drawSegments(dc, y(20), [[s, C_DIM, Graphics.FONT_XTINY], ["   " + tag, C_ON, Graphics.FONT_XTINY]], 0, null);
+            return;
+        }
         var info = ActivityMonitor.getInfo();
         if (info != null && info.steps != null) {
             var withSteps = s + "   " + fmtSteps(info.steps);
@@ -247,6 +254,17 @@ class LacanauView extends WatchUi.WatchFace {
         var dy = d["dy"];
         if (!(dy instanceof Array) || dy.size() == 0) {
             return;
+        }
+        // Données anciennes : on saute les jours déjà passés, la semaine commence toujours à aujourd'hui
+        var first = 0;
+        for (var i = 0; i < dy.size(); i++) {
+            if (dy[i][0] == todayDay) {
+                first = i;
+                break;
+            }
+        }
+        if (first > 0) {
+            dy = dy.slice(first, null);
         }
         var n = dy.size() > 7 ? 7 : dy.size();
         var bw = 12 * _w / 208;
@@ -409,6 +427,24 @@ class LacanauView extends WatchUi.WatchFace {
 
     function onScrollTick() as Void {
         WatchUi.requestUpdate();
+    }
+
+    // "MAJ 2j E-104" si la dernière réception date de plus de 3 h, sinon null
+    private function syncTag() {
+        var rx = Storage.getValue("rx");
+        if (!(rx instanceof Number) || _data == null) {
+            return null;
+        }
+        var age = Time.now().value() - rx;
+        if (age < 3 * 3600) {
+            return null;
+        }
+        var t = "MAJ " + (age < 86400 ? (age / 3600) + "h" : (age / 86400) + "j");
+        var err = Storage.getValue("err");
+        if (err != null) {
+            t += " E" + err;
+        }
+        return t;
     }
 
     private function drawNoData(dc) as Void {
