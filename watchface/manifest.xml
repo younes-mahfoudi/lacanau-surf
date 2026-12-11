@@ -3,17 +3,7 @@
     <iq:application id="fa5e061f594647beaaada0d6035a2158" type="watchface" name="@Strings.AppName" entry="LacanauApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.1.0">
         <iq:products>
             <iq:product id="fr55"/>
-            <iq:product id="fr245"/>
-            <iq:product id="fr245m"/>
-            <iq:product id="fr255"/>
-            <iq:product id="fr255m"/>
-            <iq:product id="fr265"/>
-            <iq:product id="fr945"/>
-            <iq:product id="fr955"/>
-            <iq:product id="fr965"/>
             <iq:product id="fenix7"/>
-            <iq:product id="venu2"/>
-            <iq:product id="vivoactive4"/>
         </iq:products>
         <iq:permissions>
             <iq:uses-permission id="Background"/>
