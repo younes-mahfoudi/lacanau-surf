@@ -1,6 +1,6 @@
 # Lacanau Surf : cadran Garmin (V2, usage perso)
 
-Cadran pour Forerunner 55 (208×208), adaptable à d'autres montres. Toutes les données viennent de
+Cadran conçu sur Forerunner 55 (208×208) et publié pour 123 montres Garmin compatibles (écrans ronds, carrés, AMOLED ; Instinct/Descent G1 monochromes exclus). Toutes les données viennent de
 **lacanausurfinfo.com** : le report du prévisionniste local et les prévisions 7 jours LSI/FSI.
 
 ![Cadran annoté, zone par zone](docs/cadran-annote.png)
